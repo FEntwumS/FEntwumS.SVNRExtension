@@ -124,11 +124,13 @@ public class FEntwumsSvnrExtensionModule : OneWareModuleBase
             if (!(x is IProjectFile file && file.Extension == ".asm")) return;
             if (SvnrSettingsHelper.GetAsmFile(universalFpgaProjectRoot) == file.RelativePath)
             {
-                x.Icon?.AddOverlay("ConstraintFile", "ForkAwesome.Check");
+                x.AddTag("AsmSource", new ProjectExplorerTag("ASM Source", ProjectExplorerTagKind.Accent,
+                    "Active assembly source file for SVNR"));
             }
             else
             {
                 x.Icon?.RemoveOverlay("ConstraintFile");
+                x.RemoveTag("AsmSource");
             }
         };
         fpgaService.RegisterProjectEntryModification(markAsmFile);

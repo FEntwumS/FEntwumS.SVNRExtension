@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
+using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.Input;
 using FEntwumS.SVNRExtension.Asm;
@@ -56,6 +57,23 @@ public class FEntwumsSvnrExtensionModule : OneWareModuleBase
         var fpgaService = serviceProvider.Resolve<FpgaService>();
         var settingsService = serviceProvider.Resolve<ISettingsService>();
         serviceProvider.Resolve<IPackageService>().RegisterPackage(GdbPackage);
+        var fileIconService = serviceProvider.Resolve<IFileIconService>();
+        
+        if (Avalonia.Application.Current != null)
+        {
+            var iconsDictionary = AvaloniaXamlLoader.Load(
+                new Uri("avares://FEntwumS.SVNRExtension/Assets/Icons.axaml")) as ResourceDictionary;
+        
+            if (iconsDictionary != null && Avalonia.Application.Current.Resources != null)
+            {
+                foreach (var key in iconsDictionary.Keys)
+                {
+                    Avalonia.Application.Current.Resources[key] = iconsDictionary[key];
+                }
+            }
+        }
+        
+        fileIconService.RegisterFileIcon("AsmFileIcon", ".asm");
         
         settingsService.RegisterSetting("Tools", "Debugger", SerialPortSetting,
             new TextBoxSetting("SVNR Serial Port", string.Empty,

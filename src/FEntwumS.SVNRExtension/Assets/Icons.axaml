@@ -1,0 +1,15 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DrawingImage x:Key="AsmFileIcon">
+        <DrawingGroup>
+            <GeometryDrawing Brush="#00FFFFFF" Geometry="M0,0 L16,0 16,16 0,16 Z" />
+            <GeometryDrawing Geometry="M3.22 1.53 1.28 8l1.94 6.47m9.55-12.94L14.72 8l-1.95 6.47">
+                <GeometryDrawing.Pen>
+                    <Pen Brush="#007ACC" Thickness="2" LineCap="Round"/>
+                </GeometryDrawing.Pen>
+            </GeometryDrawing>
+            <GeometryDrawing Brush="#30AAFC"
+                             Geometry="M3.7 12.19 7.23 3h1.31l3.76 9.19h-1.39L9.84 9.41H6l-1.01 2.78Zm2.65-3.77h3.12L7.86 3.97Z" />
+        </DrawingGroup>
+    </DrawingImage>
+</ResourceDictionary>

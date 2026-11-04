@@ -367,6 +367,14 @@
           "target": "all"
         }
       ]
+    },
+    {
+      "version": "0.4.38",
+      "targets": [
+        {
+          "target": "all"
+        }
+      ]
     }
   ]
 }

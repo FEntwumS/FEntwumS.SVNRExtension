@@ -47,6 +47,7 @@ public class FEntwumsSvnrExtensionModule : OneWareModuleBase
     public override void RegisterServices(IServiceCollection services)
     {
         services.AddSingleton<SvnrDebugBuildService>();
+        services.AddSingleton<SvnrMemInitService>();
         services.AddSingleton<RemoteStubService>();
         services.AddSingleton<SvnrDebugTargetPreparer>();
     }
@@ -55,6 +56,7 @@ public class FEntwumsSvnrExtensionModule : OneWareModuleBase
     {
         var projectExplorerService = serviceProvider.Resolve<IProjectExplorerService>();
         var fpgaService = serviceProvider.Resolve<FpgaService>();
+        var memInitService = serviceProvider.Resolve<SvnrMemInitService>();
         var settingsService = serviceProvider.Resolve<ISettingsService>();
         serviceProvider.Resolve<IPackageService>().RegisterPackage(GdbPackage);
         var fileIconService = serviceProvider.Resolve<IFileIconService>();
@@ -102,6 +104,17 @@ public class FEntwumsSvnrExtensionModule : OneWareModuleBase
         {
             if (x is [IProjectFile { Extension: ".asm" } file])
             {
+                // Fuer die Simulation. Weder an Toolchain noch DebugKit gebunden: die
+                // Praktikumsprojekte ohne Bootloader tragen beides nicht.
+                if (file.Root is UniversalFpgaProjectRoot)
+                {
+                    l.Add(new MenuItemModel("GenerateMemInit")
+                    {
+                        Header = $"Generate {SvnrMemInitService.PackageFileName}",
+                        Command = new AsyncRelayCommand(() => memInitService.GenerateAsync(file)),
+                    });
+                }
+
                 // Nicht mehr an der Toolchain festgemacht -> das Registrieren gehoert zum Debuggen,
                 // und das soll auch dann gehen, wenn niemand synthetisiert. Dieselbe
                 // Begruendung wie in SvnrDebugTargetPreparer.CanPrepare. Kriterium ist die
